@@ -9,6 +9,8 @@ export async function expectNoA11yViolations(
   const results = await axe.run(container, {
     ...options,
     rules: {
+      // Isolated component mounts (including portals appended to <body>) do not wrap in page landmarks.
+      region: { enabled: false },
       // jsdom does not compute layout/real CSS custom-property colors; contrast is verified
       // both by scripts/check-contrast.mjs and by real browser tests (vitest.browser.config.ts).
       ...(isJsdom ? { 'color-contrast': { enabled: false } } : {}),

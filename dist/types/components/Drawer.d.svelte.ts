@@ -1,0 +1,20 @@
+import type { Snippet } from 'svelte';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { DrawerSide } from '../schemas/drawer.js';
+type OwnProps = {
+    open?: boolean;
+    title: string;
+    description?: string;
+    side?: DrawerSide;
+    closeLabel?: string;
+    onopenchange?: (open: boolean) => void;
+    trigger?: Snippet;
+    footer?: Snippet;
+    children?: Snippet;
+    class?: string;
+    id?: string;
+};
+type Props = OwnProps & Omit<HTMLAttributes<HTMLDivElement>, keyof OwnProps | 'style'>;
+declare const Drawer: import("svelte").Component<Props, {}, "open">;
+type Drawer = ReturnType<typeof Drawer>;
+export default Drawer;

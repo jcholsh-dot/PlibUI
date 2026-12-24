@@ -1,0 +1,20 @@
+import type { Snippet } from 'svelte';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { ModalSize } from '../schemas/modal.js';
+type OwnProps = {
+    open?: boolean;
+    title: string;
+    description?: string;
+    size?: ModalSize;
+    closeLabel?: string;
+    onopenchange?: (open: boolean) => void;
+    trigger?: Snippet;
+    footer?: Snippet;
+    children?: Snippet;
+    class?: string;
+    id?: string;
+};
+type Props = OwnProps & Omit<HTMLAttributes<HTMLDivElement>, keyof OwnProps | 'style'>;
+declare const Modal: import("svelte").Component<Props, {}, "open">;
+type Modal = ReturnType<typeof Modal>;
+export default Modal;

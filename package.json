@@ -1,6 +1,6 @@
 {
   "name": "plibui",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Project-neutral, WCAG AA-accessible Svelte 5 UI primitive library with a self-contained --ui-* CSS token contract.",
   "license": "MIT",
   "type": "module",

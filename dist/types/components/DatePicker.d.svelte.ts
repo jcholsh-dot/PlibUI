@@ -1,0 +1,20 @@
+import { type DatePickerInputProps } from 'bits-ui';
+type OwnProps = {
+    label?: string;
+    value?: string;
+    minValue?: string;
+    maxValue?: string;
+    disabled?: boolean;
+    required?: boolean;
+    hint?: string;
+    error?: string;
+    name?: string;
+    locale?: string;
+    id?: string;
+    onchange?: (iso: string | undefined) => void;
+    class?: string;
+};
+type Props = OwnProps & Omit<DatePickerInputProps, keyof OwnProps | 'child' | 'children' | 'ref' | 'name'>;
+declare const DatePicker__SvelteComponent_: import("svelte").Component<Props, {}, "value">;
+type DatePicker__SvelteComponent_ = ReturnType<typeof DatePicker__SvelteComponent_>;
+export default DatePicker__SvelteComponent_;

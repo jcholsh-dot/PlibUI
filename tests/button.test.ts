@@ -135,7 +135,7 @@ describe('Button', () => {
       id: 'cta-button',
       'data-testid': 'primary-cta',
       'data-tour': 'hero-action',
-      'aria-label': 'Primary call to action',
+      'aria-label': 'Custom Child action',
       class: 'custom-class',
       onclick,
       children
@@ -144,7 +144,7 @@ describe('Button', () => {
     const btn = screen.getByTestId('primary-cta');
     expect(btn).toHaveAttribute('id', 'cta-button');
     expect(btn).toHaveAttribute('data-tour', 'hero-action');
-    expect(btn).toHaveAttribute('aria-label', 'Primary call to action');
+    expect(btn).toHaveAttribute('aria-label', 'Custom Child action');
     expect(btn).toHaveClass('ui-btn', 'custom-class');
     expect(btn).toHaveTextContent('Custom Child');
 

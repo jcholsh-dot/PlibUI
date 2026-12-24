@@ -25,11 +25,12 @@ import 'plibui/styles.css';
 
 Override any `--ui-*` variable in your application stylesheet to apply your own brand palette.
 
-## Batch 1 (pure Svelte 5 visual primitives)
+## Wave-1 Primitives (`v0.1.0`)
 
-- Layout & Surfaces: `Stack`, `Grid`, `Card`, `StatCard`
-- Actions & Indicators: `Button`, `Badge`, `Pill`, `Alert`, `EmptyState`
-- Forms, Data & Flow: `Field`, `Input`, `Textarea`, `Table`, `Stepper`
+- Layout & Surfaces (pure Svelte 5): `Stack`, `Grid`, `Card`, `StatCard`
+- Actions & Indicators (pure Svelte 5): `Button`, `Badge`, `Pill`, `Alert`, `EmptyState`, `Toast`
+- Forms, Data & Flow (pure Svelte 5): `Field`, `Input`, `Textarea`, `Table`, `Stepper`
+- Interactive Overlays & Controls (`bits-ui`): `Modal`, `Drawer`, `Popover`, `Select`, `Combobox`, `DropdownMenu`, `Tabs`, `Tooltip`, `DatePicker`
 
 ## Scripts
 
