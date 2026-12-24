@@ -30,10 +30,14 @@
     trigger,
     children,
     class: className,
+    'aria-label': ariaLabelProp,
     ...rest
   }: Props = $props();
 
   const contentClass = $derived(cn('ui-popover', className));
+  const resolvedAriaLabel = $derived(
+    ariaLabelProp ?? (rest['aria-labelledby'] ? undefined : (triggerLabel ?? 'Details'))
+  );
 </script>
 
 <Popover.Root bind:open onOpenChange={onopenchange}>
@@ -47,7 +51,14 @@
     </Popover.Trigger>
   {/if}
   <Popover.Portal>
-    <Popover.Content {side} {align} {sideOffset} class={contentClass} {...rest}>
+    <Popover.Content
+      {side}
+      {align}
+      {sideOffset}
+      class={contentClass}
+      aria-label={resolvedAriaLabel}
+      {...rest}
+    >
       {@render children?.()}
     </Popover.Content>
   </Popover.Portal>

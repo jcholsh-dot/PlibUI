@@ -133,10 +133,14 @@
   </div>
 
   <DatePicker.Portal>
-    <DatePicker.Content sideOffset={6} class="ui-calendar-popover">
+    <DatePicker.Content
+      sideOffset={6}
+      class="ui-calendar-popover"
+      aria-label={label ? `${label} calendar` : 'Calendar'}
+    >
       <DatePicker.Calendar>
         {#snippet children({ months, weekdays })}
-          <DatePicker.Header class="ui-calendar__header">
+          <div class="ui-calendar__header">
             <DatePicker.PrevButton class="ui-calendar__nav" aria-label="Previous month">
               <span aria-hidden="true">‹</span>
             </DatePicker.PrevButton>
@@ -144,7 +148,7 @@
             <DatePicker.NextButton class="ui-calendar__nav" aria-label="Next month">
               <span aria-hidden="true">›</span>
             </DatePicker.NextButton>
-          </DatePicker.Header>
+          </div>
           {#each months as month (month.value.toString())}
             <DatePicker.Grid class="ui-calendar__grid">
               <DatePicker.GridHead>

@@ -22,6 +22,9 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+      - run: npm run check:catalog
+      - name: Verify generated catalog files are committed and fresh
+        run: git diff --exit-code dist/catalog.md dist/openui-spec.json
       - name: Install Playwright Chromium for real-browser axe tests
         run: npx playwright install --with-deps chromium
       - run: npm run test:browser

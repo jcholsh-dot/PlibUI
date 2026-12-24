@@ -79,7 +79,7 @@
   }
 </script>
 
-{#if href !== undefined}
+{#if href}
   <a
     {...rest}
     class={classes}

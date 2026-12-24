@@ -1,6 +1,6 @@
 {
   "name": "plibui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Project-neutral, WCAG AA-accessible Svelte 5 UI primitive library with a self-contained --ui-* CSS token contract.",
   "license": "MIT",
   "type": "module",
@@ -28,15 +28,24 @@
       "types": "./dist/types/schemas/index.d.ts",
       "default": "./dist/src/schemas/index.js"
     },
+    "./openui": {
+      "types": "./dist/types/openui/index.d.ts",
+      "svelte": "./dist/src/openui/index.js",
+      "default": "./dist/src/openui/index.js"
+    },
+    "./catalog.md": "./dist/catalog.md",
+    "./openui-spec.json": "./dist/openui-spec.json",
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
     "build:css": "node scripts/build-css.mjs",
     "build:pkg": "svelte-package -i src/lib -o dist",
-    "build": "npm run build:pkg && npm run build:css",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
+    "build": "npm run build:pkg && npm run build:css && npm run catalog:generate",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:catalog": "node scripts/check-catalog.mjs",
     "lint": "eslint .",
     "test": "npm run build:css && vitest run",
     "test:browser": "npm run build:css && vitest run --config vitest.browser.config.ts"
@@ -47,10 +56,22 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
+    "@openuidev/lang-core": "^1.4.2",
+    "@openuidev/svelte-lang": "^1.3.2",
     "svelte": "^5.50.3"
+  },
+  "peerDependenciesMeta": {
+    "@openuidev/lang-core": {
+      "optional": true
+    },
+    "@openuidev/svelte-lang": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@openuidev/lang-core": "^1.4.2",
+    "@openuidev/svelte-lang": "^1.3.2",
     "@sveltejs/package": "^4.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/jest-dom": "^6.9.1",

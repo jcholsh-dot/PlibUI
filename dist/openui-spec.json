@@ -1,0 +1,2337 @@
+{
+  "name": "plibui",
+  "version": "0.2.0",
+  "componentCount": 24,
+  "exclusions": {},
+  "components": [
+    {
+      "name": "Stack",
+      "category": "Layout",
+      "foundation": "pure-svelte",
+      "description": "Flexbox vertical or horizontal stack with tokenised gap and alignment.",
+      "hasChildren": true,
+      "example": "Stack(\"column\", 4, \"stretch\", \"start\", \"div\", [Card(\"Item A\"), Card(\"Item B\")])",
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"column\" | \"row\" | \"row-nowrap\"",
+          "required": false,
+          "description": "Flex layout direction and wrapping mode."
+        },
+        {
+          "name": "gap",
+          "type": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8",
+          "required": false,
+          "description": "Spacing scale step between child items."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+          "required": false,
+          "description": "Cross-axis alignment of child items."
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\"",
+          "required": false,
+          "description": "Main-axis distribution of child items."
+        },
+        {
+          "name": "as",
+          "type": "\"div\" | \"section\" | \"article\" | \"nav\" | \"header\" | \"footer\" | \"main\"",
+          "required": false,
+          "description": "Semantic HTML element tag to render."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "direction": {
+            "description": "Flex layout direction and wrapping mode.",
+            "type": "string",
+            "enum": [
+              "column",
+              "row",
+              "row-nowrap"
+            ]
+          },
+          "gap": {
+            "description": "Spacing scale step between child items.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 0
+              },
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 6
+              },
+              {
+                "type": "number",
+                "const": 8
+              }
+            ]
+          },
+          "align": {
+            "description": "Cross-axis alignment of child items.",
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "justify": {
+            "description": "Main-axis distribution of child items.",
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "as": {
+            "description": "Semantic HTML element tag to render.",
+            "type": "string",
+            "enum": [
+              "div",
+              "section",
+              "article",
+              "nav",
+              "header",
+              "footer",
+              "main"
+            ]
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Grid",
+      "category": "Layout",
+      "foundation": "pure-svelte",
+      "description": "Responsive CSS grid collapsing cleanly to mobileCols below 640px.",
+      "hasChildren": true,
+      "example": "Grid(3, 2, 1, 4, [StatCard(\"Users\", 128), StatCard(\"Active\", 94), StatCard(\"Pending\", 12)])",
+      "props": [
+        {
+          "name": "cols",
+          "type": "integer",
+          "required": false,
+          "description": "Number of columns at desktop width (1024px and up)."
+        },
+        {
+          "name": "tabletCols",
+          "type": "integer",
+          "required": false,
+          "description": "Number of columns at tablet width (640px to 1023px). Defaults to cols."
+        },
+        {
+          "name": "mobileCols",
+          "type": "integer",
+          "required": false,
+          "description": "Number of columns below 640px width."
+        },
+        {
+          "name": "gap",
+          "type": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8",
+          "required": false,
+          "description": "Spacing scale step between grid items."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "cols": {
+            "description": "Number of columns at desktop width (1024px and up).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "tabletCols": {
+            "description": "Number of columns at tablet width (640px to 1023px). Defaults to cols.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mobileCols": {
+            "description": "Number of columns below 640px width.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "gap": {
+            "description": "Spacing scale step between grid items.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 0
+              },
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 6
+              },
+              {
+                "type": "number",
+                "const": 8
+              }
+            ]
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Card",
+      "category": "Surfaces",
+      "foundation": "pure-svelte",
+      "description": "Bordered surface container with optional heading, description, and variants.",
+      "hasChildren": true,
+      "example": "Card(\"Overview\", \"Summary metrics for the current period.\", \"default\", \"md\", false, [StatCard(\"Revenue\", \"$12,400\")])",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Heading text displayed in the card header."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Supporting subtitle displayed beneath the title."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"container\" | \"inset\" | \"flat\"",
+          "required": false,
+          "description": "Visual surface style of the card."
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": "Internal padding size override."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false,
+          "description": "Enables hover elevation feedback for interactive cards."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Heading text displayed in the card header.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Supporting subtitle displayed beneath the title.",
+            "type": "string"
+          },
+          "variant": {
+            "description": "Visual surface style of the card.",
+            "type": "string",
+            "enum": [
+              "default",
+              "container",
+              "inset",
+              "flat"
+            ]
+          },
+          "padding": {
+            "description": "Internal padding size override.",
+            "type": "string",
+            "enum": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "interactive": {
+            "description": "Enables hover elevation feedback for interactive cards.",
+            "type": "boolean"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "StatCard",
+      "category": "Surfaces",
+      "foundation": "pure-svelte",
+      "description": "Tabular-numeral KPI metric card with optional delta trend and hint.",
+      "hasChildren": false,
+      "example": "StatCard(\"Conversion\", \"4.8%\", \"+0.6%\", \"up\", \"vs. last 30 days\")",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Short metric label displayed above the value."
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": true,
+          "description": "Primary formatted metric value."
+        },
+        {
+          "name": "delta",
+          "type": "string",
+          "required": false,
+          "description": "Optional change indicator such as \"+12%\"."
+        },
+        {
+          "name": "trend",
+          "type": "\"up\" | \"down\" | \"flat\"",
+          "required": false,
+          "description": "Direction of the delta for semantic coloring."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional supporting context shown next to the delta."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Short metric label displayed above the value."
+          },
+          "value": {
+            "description": "Primary formatted metric value.",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "delta": {
+            "description": "Optional change indicator such as \"+12%\".",
+            "type": "string"
+          },
+          "trend": {
+            "description": "Direction of the delta for semantic coloring.",
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ]
+          },
+          "hint": {
+            "description": "Optional supporting context shown next to the delta.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Button",
+      "category": "Actions",
+      "foundation": "pure-svelte",
+      "description": "Accessible button or anchor action with >=44px mobile touch target.",
+      "hasChildren": false,
+      "example": "Button(\"Save changes\", \"primary\", \"md\", \"button\", null, false, false, false, false)",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"soft\" | \"ghost\" | \"danger\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "soft",
+              "ghost",
+              "danger"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "button",
+              "submit",
+              "reset"
+            ]
+          },
+          "href": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "loading": {
+            "type": "boolean"
+          },
+          "pill": {
+            "type": "boolean"
+          },
+          "fullWidth": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "DropdownMenu",
+      "category": "Actions",
+      "foundation": "bits-ui",
+      "description": "Keyboard-navigable action menu built on Bits UI DropdownMenu.",
+      "hasChildren": false,
+      "example": "DropdownMenu(\"Actions\", [{ id: \"edit\", label: \"Edit\" }, { id: \"sep\", label: \"\", separator: true }, { id: \"delete\", label: \"Delete\", danger: true }])",
+      "props": [
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": true,
+          "description": "Visible text label for the default menu trigger button."
+        },
+        {
+          "name": "items",
+          "type": "object[]",
+          "required": true,
+          "description": "Ordered list of menu items and separators displayed when open."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": "Preferred side relative to the trigger where the menu opens."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": "Alignment of the menu along the trigger edge."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "triggerLabel": {
+            "type": "string",
+            "description": "Visible text label for the default menu trigger button."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the menu item or separator."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Visible text label for the menu item."
+                },
+                "disabled": {
+                  "description": "Disables activation of this menu item when true.",
+                  "type": "boolean"
+                },
+                "danger": {
+                  "description": "Applies destructive danger styling when true.",
+                  "type": "boolean"
+                },
+                "separator": {
+                  "description": "Renders a visual separator instead of an item.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Item schema for entries rendered inside DropdownMenu."
+            },
+            "description": "Ordered list of menu items and separators displayed when open."
+          },
+          "side": {
+            "description": "Preferred side relative to the trigger where the menu opens.",
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "align": {
+            "description": "Alignment of the menu along the trigger edge.",
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end"
+            ]
+          }
+        },
+        "required": [
+          "triggerLabel",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the DropdownMenu primitive."
+      }
+    },
+    {
+      "name": "Badge",
+      "category": "Indicators",
+      "foundation": "pure-svelte",
+      "description": "Compact semantic status indicator supporting tones, outline, pill, and dot.",
+      "hasChildren": false,
+      "example": "Badge(\"Active\", \"success\", false, false, true)",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "outline",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "pill": {
+            "type": "boolean"
+          },
+          "outline": {
+            "type": "boolean"
+          },
+          "dot": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Pill",
+      "category": "Indicators",
+      "foundation": "pure-svelte",
+      "description": "Rounded pill variant of Badge for tags and filter summaries.",
+      "hasChildren": false,
+      "example": "Pill(\"New\", \"primary\", false, false)",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "outline",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "outline": {
+            "type": "boolean"
+          },
+          "dot": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Alert",
+      "category": "Indicators",
+      "foundation": "pure-svelte",
+      "description": "Inline status/alert banner using live roles (status or alert).",
+      "hasChildren": true,
+      "example": "Alert(\"info\", \"Heads up\", \"Review draft details before publishing.\", true)",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "tone": {
+            "type": "string",
+            "enum": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "dismissible": {
+            "type": "boolean"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Toast",
+      "category": "Indicators",
+      "foundation": "pure-svelte",
+      "description": "Controlled live-region toast notification viewport.",
+      "hasChildren": false,
+      "example": "Toast([{ id: \"t1\", tone: \"success\", title: \"Saved\", description: \"Your changes are live.\" }])",
+      "props": [
+        {
+          "name": "toasts",
+          "type": "object[]",
+          "required": true,
+          "description": "Active toast notifications to display."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible region label for the toast viewport."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "toasts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Unique identifier for the toast notification."
+                },
+                "tone": {
+                  "description": "Semantic tone of the notification.",
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "success",
+                    "warning",
+                    "danger"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Concise heading for the toast notification."
+                },
+                "description": {
+                  "description": "Optional supporting detail text.",
+                  "type": "string"
+                },
+                "durationMs": {
+                  "description": "Optional display duration hint in milliseconds.",
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false,
+              "description": "Single toast item rendered by the Toast viewport."
+            },
+            "description": "Active toast notifications to display."
+          },
+          "ariaLabel": {
+            "description": "Accessible region label for the toast viewport.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "toasts"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Toast viewport primitive."
+      }
+    },
+    {
+      "name": "EmptyState",
+      "category": "Indicators",
+      "foundation": "pure-svelte",
+      "description": "Dashed empty-collection placeholder stating what happened and next action.",
+      "hasChildren": true,
+      "example": "EmptyState(\"No records yet\", \"Create your first entry to get started.\", [Button(\"Create entry\")])",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Field",
+      "category": "Forms",
+      "foundation": "pure-svelte",
+      "description": "Accessible form label, hint, and error wrapper for custom inputs.",
+      "hasChildren": true,
+      "example": "Field(\"Display name\", \"Shown on public profiles.\", null, true)",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label associated with the form control."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text displayed beneath the control."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message announced with role=\"alert\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the field as required when true."
+        },
+        {
+          "name": "forId",
+          "type": "string",
+          "required": false,
+          "description": "Explicit id linking the label to its associated form control."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Visible label associated with the form control."
+          },
+          "hint": {
+            "description": "Optional helper text displayed beneath the control.",
+            "type": "string"
+          },
+          "error": {
+            "description": "Optional validation error message announced with role=\"alert\".",
+            "type": "string"
+          },
+          "required": {
+            "description": "Marks the field as required when true.",
+            "type": "boolean"
+          },
+          "forId": {
+            "description": "Explicit id linking the label to its associated form control.",
+            "type": "string"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Input",
+      "category": "Forms",
+      "foundation": "pure-svelte",
+      "description": "Single-line form input with built-in Field label/hint/error wiring.",
+      "hasChildren": false,
+      "example": "Input(\"Email address\", \"email\", \"email\", \"\", \"name@example.com\")",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Optional visible label for the input."
+        },
+        {
+          "name": "type",
+          "type": "\"text\" | \"email\" | \"password\" | \"number\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\"",
+          "required": false,
+          "description": "HTML input type attribute."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name submitted with the input value."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current string value of the input."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text shown when the input is empty."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message setting aria-invalid=\"true\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the input as required when true."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction when true."
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "description": "Makes the input value read-only when true."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Optional visible label for the input.",
+            "type": "string"
+          },
+          "type": {
+            "description": "HTML input type attribute.",
+            "type": "string",
+            "enum": [
+              "text",
+              "email",
+              "password",
+              "number",
+              "search",
+              "tel",
+              "url",
+              "date",
+              "time"
+            ]
+          },
+          "name": {
+            "description": "Form field name submitted with the input value.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Current string value of the input.",
+            "type": "string"
+          },
+          "placeholder": {
+            "description": "Placeholder text shown when the input is empty.",
+            "type": "string"
+          },
+          "hint": {
+            "description": "Optional helper text linked via aria-describedby.",
+            "type": "string"
+          },
+          "error": {
+            "description": "Optional validation error message setting aria-invalid=\"true\".",
+            "type": "string"
+          },
+          "required": {
+            "description": "Marks the input as required when true.",
+            "type": "boolean"
+          },
+          "disabled": {
+            "description": "Disables user interaction when true.",
+            "type": "boolean"
+          },
+          "readonly": {
+            "description": "Makes the input value read-only when true.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Props schema for the Input primitive."
+      }
+    },
+    {
+      "name": "Textarea",
+      "category": "Forms",
+      "foundation": "pure-svelte",
+      "description": "Multi-line text input with built-in Field label/hint/error wiring.",
+      "hasChildren": false,
+      "example": "Textarea(\"Notes\", \"notes\", \"\", \"Add optional context...\", 4)",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Optional visible label for the textarea."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name submitted with the textarea value."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Current string value of the textarea."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text shown when the textarea is empty."
+        },
+        {
+          "name": "rows",
+          "type": "integer",
+          "required": false,
+          "description": "Number of visible text lines for the textarea."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message setting aria-invalid=\"true\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the textarea as required when true."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables user interaction when true."
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "description": "Makes the textarea value read-only when true."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Optional visible label for the textarea.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Form field name submitted with the textarea value.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Current string value of the textarea.",
+            "type": "string"
+          },
+          "placeholder": {
+            "description": "Placeholder text shown when the textarea is empty.",
+            "type": "string"
+          },
+          "rows": {
+            "description": "Number of visible text lines for the textarea.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "hint": {
+            "description": "Optional helper text linked via aria-describedby.",
+            "type": "string"
+          },
+          "error": {
+            "description": "Optional validation error message setting aria-invalid=\"true\".",
+            "type": "string"
+          },
+          "required": {
+            "description": "Marks the textarea as required when true.",
+            "type": "boolean"
+          },
+          "disabled": {
+            "description": "Disables user interaction when true.",
+            "type": "boolean"
+          },
+          "readonly": {
+            "description": "Makes the textarea value read-only when true.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Props schema for the Textarea primitive."
+      }
+    },
+    {
+      "name": "Select",
+      "category": "Forms",
+      "foundation": "bits-ui",
+      "description": "Single-select dropdown listbox built on Bits UI Select.",
+      "hasChildren": false,
+      "example": "Select(\"Plan\", \"Choose a plan\", \"pro\", [{ value: \"free\", label: \"Free\" }, { value: \"pro\", label: \"Pro\" }])",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Optional visible label linked to the select trigger."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text displayed when no option is selected."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Currently selected option value."
+        },
+        {
+          "name": "options",
+          "type": "object[]",
+          "required": true,
+          "description": "List of selectable options rendered in the listbox."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables interaction with the select when true."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the select as required when true."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name submitted via the hidden input."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message setting aria-invalid=\"true\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text linked via aria-describedby."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Optional visible label linked to the select trigger.",
+            "type": "string"
+          },
+          "placeholder": {
+            "description": "Placeholder text displayed when no option is selected.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Currently selected option value.",
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Unique option value submitted or bound when selected."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Human-readable label displayed for the option."
+                },
+                "disabled": {
+                  "description": "Disables selection of this option when true.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Option item schema shared by Select and Combobox primitives."
+            },
+            "description": "List of selectable options rendered in the listbox."
+          },
+          "disabled": {
+            "description": "Disables interaction with the select when true.",
+            "type": "boolean"
+          },
+          "required": {
+            "description": "Marks the select as required when true.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Form field name submitted via the hidden input.",
+            "type": "string"
+          },
+          "error": {
+            "description": "Optional validation error message setting aria-invalid=\"true\".",
+            "type": "string"
+          },
+          "hint": {
+            "description": "Optional helper text linked via aria-describedby.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Select primitive."
+      }
+    },
+    {
+      "name": "Combobox",
+      "category": "Forms",
+      "foundation": "bits-ui",
+      "description": "Searchable autocomplete combobox built on Bits UI Combobox.",
+      "hasChildren": false,
+      "example": "Combobox(\"Category\", \"Search categories...\", \"\", [{ value: \"ops\", label: \"Operations\" }, { value: \"dev\", label: \"Engineering\" }])",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Optional visible label linked to the combobox input."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text displayed inside the search input."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Currently selected option value."
+        },
+        {
+          "name": "options",
+          "type": "object[]",
+          "required": true,
+          "description": "List of selectable options filtered by the input query."
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "description": "Message shown when no options match the current query."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables interaction with the combobox when true."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message setting aria-invalid=\"true\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text linked via aria-describedby."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name submitted via the hidden input."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Optional visible label linked to the combobox input.",
+            "type": "string"
+          },
+          "placeholder": {
+            "description": "Placeholder text displayed inside the search input.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Currently selected option value.",
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Unique option value submitted or bound when selected."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Human-readable label displayed for the option."
+                },
+                "disabled": {
+                  "description": "Disables selection of this option when true.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Option item schema shared by Select and Combobox primitives."
+            },
+            "description": "List of selectable options filtered by the input query."
+          },
+          "emptyText": {
+            "description": "Message shown when no options match the current query.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "Disables interaction with the combobox when true.",
+            "type": "boolean"
+          },
+          "error": {
+            "description": "Optional validation error message setting aria-invalid=\"true\".",
+            "type": "string"
+          },
+          "hint": {
+            "description": "Optional helper text linked via aria-describedby.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Form field name submitted via the hidden input.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Combobox primitive."
+      }
+    },
+    {
+      "name": "DatePicker",
+      "category": "Forms",
+      "foundation": "bits-ui",
+      "description": "ISO YYYY-MM-DD segmented date input + calendar popover on Bits UI.",
+      "hasChildren": false,
+      "example": "DatePicker(\"Start date\", \"2026-05-15\")",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Visible label for the date picker field."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Selected ISO date string (YYYY-MM-DD)."
+        },
+        {
+          "name": "minValue",
+          "type": "string",
+          "required": false,
+          "description": "Minimum selectable ISO date (YYYY-MM-DD)."
+        },
+        {
+          "name": "maxValue",
+          "type": "string",
+          "required": false,
+          "description": "Maximum selectable ISO date (YYYY-MM-DD)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables editing and opening the calendar."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the date field as required."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Optional helper text displayed beneath the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Optional validation error message."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form input name for submitting the ISO date value."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "BCP 47 locale tag used to format date segments."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Visible label for the date picker field.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Selected ISO date string (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "minValue": {
+            "description": "Minimum selectable ISO date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "maxValue": {
+            "description": "Maximum selectable ISO date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "disabled": {
+            "description": "Disables editing and opening the calendar.",
+            "type": "boolean"
+          },
+          "required": {
+            "description": "Marks the date field as required.",
+            "type": "boolean"
+          },
+          "hint": {
+            "description": "Optional helper text displayed beneath the field.",
+            "type": "string"
+          },
+          "error": {
+            "description": "Optional validation error message.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Form input name for submitting the ISO date value.",
+            "type": "string"
+          },
+          "locale": {
+            "description": "BCP 47 locale tag used to format date segments.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Props schema for the DatePicker primitive."
+      }
+    },
+    {
+      "name": "Table",
+      "category": "Data",
+      "foundation": "pure-svelte",
+      "description": "Responsive tabular view with caption, scoped headers, and empty row.",
+      "hasChildren": false,
+      "example": "Table(\"Monthly summary\", [{ key: \"item\", label: \"Item\" }, { key: \"amount\", label: \"Amount\", align: \"right\" }], [{ item: \"Hosting\", amount: \"$48\" }])",
+      "props": [
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "description": "Optional accessible caption rendered above the table."
+        },
+        {
+          "name": "columns",
+          "type": "object[]",
+          "required": true,
+          "description": "Ordered list of column definitions."
+        },
+        {
+          "name": "rows",
+          "type": "object[]",
+          "required": true,
+          "description": "Row records keyed by column key with primitive cell values."
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "required": false,
+          "description": "Applies alternating row striping when true."
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "description": "Reduces cell padding for denser tables when true."
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "description": "Message shown inside the empty row when there are no records."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "caption": {
+            "description": "Optional accessible caption rendered above the table.",
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "Property key used to read cell values from each row record."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Header label displayed for the column."
+                },
+                "align": {
+                  "description": "Horizontal alignment applied to header and body cells in the column.",
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Column definition for the Table primitive."
+            },
+            "description": "Ordered list of column definitions."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "description": "Row records keyed by column key with primitive cell values."
+          },
+          "striped": {
+            "description": "Applies alternating row striping when true.",
+            "type": "boolean"
+          },
+          "compact": {
+            "description": "Reduces cell padding for denser tables when true.",
+            "type": "boolean"
+          },
+          "emptyText": {
+            "description": "Message shown inside the empty row when there are no records.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Table primitive."
+      }
+    },
+    {
+      "name": "Stepper",
+      "category": "Navigation",
+      "foundation": "pure-svelte",
+      "description": "Accessible progress stepper supporting horizontal and vertical layouts.",
+      "hasChildren": false,
+      "example": "Stepper([{ id: \"1\", label: \"Details\" }, { id: \"2\", label: \"Review\" }, { id: \"3\", label: \"Confirm\" }], 1, \"horizontal\")",
+      "props": [
+        {
+          "name": "steps",
+          "type": "object[]",
+          "required": true,
+          "description": "Ordered sequence of steps in the flow."
+        },
+        {
+          "name": "activeStep",
+          "type": "integer",
+          "required": false,
+          "description": "Zero-based index of the active step used when step.status is omitted."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Layout axis for arranging the step list."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible landmark label for the stepper nav."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable unique identifier for the step."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Short heading label displayed for the step."
+                },
+                "description": {
+                  "description": "Optional supporting description for the step.",
+                  "type": "string"
+                },
+                "status": {
+                  "description": "Explicit visual and semantic status overriding activeStep derivation.",
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "current",
+                    "upcoming"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Single step definition for the Stepper primitive."
+            },
+            "description": "Ordered sequence of steps in the flow."
+          },
+          "activeStep": {
+            "description": "Zero-based index of the active step used when step.status is omitted.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "orientation": {
+            "description": "Layout axis for arranging the step list.",
+            "type": "string",
+            "enum": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "ariaLabel": {
+            "description": "Accessible landmark label for the stepper nav.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Stepper primitive."
+      }
+    },
+    {
+      "name": "Tabs",
+      "category": "Navigation",
+      "foundation": "bits-ui",
+      "description": "Keyboard-navigable tabbed panel switcher built on Bits UI Tabs.",
+      "hasChildren": false,
+      "example": "Tabs(\"overview\", [{ value: \"overview\", label: \"Overview\", content: \"Key details.\" }, { value: \"history\", label: \"History\", content: \"Recent activity.\" }])",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Currently active tab value."
+        },
+        {
+          "name": "tabs",
+          "type": "object[]",
+          "required": true,
+          "description": "Ordered list of tabs to display."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the tab list."
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "value": {
+            "description": "Currently active tab value.",
+            "type": "string"
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Unique identifier for the tab item."
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Visible tab trigger label."
+                },
+                "content": {
+                  "description": "Optional plain-text panel content.",
+                  "type": "string"
+                },
+                "disabled": {
+                  "description": "Disables selecting this tab when true.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "Single tab entry for the Tabs component."
+            },
+            "description": "Ordered list of tabs to display."
+          },
+          "ariaLabel": {
+            "description": "Accessible label for the tab list.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tabs"
+        ],
+        "additionalProperties": false,
+        "description": "Props schema for the Tabs primitive."
+      }
+    },
+    {
+      "name": "Modal",
+      "category": "Overlays",
+      "foundation": "bits-ui",
+      "description": "Focus-trapped modal dialog built on Bits UI Dialog.",
+      "hasChildren": true,
+      "example": "Modal(true, \"Confirm update\", \"Review before saving.\", \"md\", \"Close dialog\", [Button(\"Confirm\")])",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the modal dialog is currently open."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Accessible heading displayed at the top of the modal dialog."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Optional supporting copy displayed beneath the modal title."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": "Dialog width preset (sm, md, or lg)."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the modal dismiss button."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "open": {
+            "description": "Whether the modal dialog is currently open.",
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string",
+            "description": "Accessible heading displayed at the top of the modal dialog."
+          },
+          "description": {
+            "description": "Optional supporting copy displayed beneath the modal title.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Dialog width preset (sm, md, or lg).",
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "closeLabel": {
+            "description": "Accessible label for the modal dismiss button.",
+            "type": "string"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Drawer",
+      "category": "Overlays",
+      "foundation": "bits-ui",
+      "description": "Edge-docked focus-trapped drawer sheet built on Bits UI Dialog.",
+      "hasChildren": true,
+      "example": "Drawer(true, \"Filters\", \"Refine results.\", \"right\", \"Close drawer\", [Input(\"Search\")])",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the drawer dialog is currently open."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Accessible heading displayed at the top of the drawer."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Optional supporting copy displayed beneath the drawer title."
+        },
+        {
+          "name": "side",
+          "type": "\"right\" | \"left\" | \"bottom\"",
+          "required": false,
+          "description": "Viewport edge from which the drawer enters."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the drawer dismiss button."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "open": {
+            "description": "Whether the drawer dialog is currently open.",
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string",
+            "description": "Accessible heading displayed at the top of the drawer."
+          },
+          "description": {
+            "description": "Optional supporting copy displayed beneath the drawer title.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Viewport edge from which the drawer enters.",
+            "type": "string",
+            "enum": [
+              "right",
+              "left",
+              "bottom"
+            ]
+          },
+          "closeLabel": {
+            "description": "Accessible label for the drawer dismiss button.",
+            "type": "string"
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Popover",
+      "category": "Overlays",
+      "foundation": "bits-ui",
+      "description": "Floating anchored popover content built on Bits UI Popover.",
+      "hasChildren": true,
+      "example": "Popover(false, \"More info\", \"bottom\", \"center\", [Badge(\"Synced\", \"success\")])",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the popover panel is currently open."
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text label for the default button that toggles the popover."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": "Preferred placement side relative to the trigger."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": "Alignment along the placement axis."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "open": {
+            "description": "Whether the popover panel is currently open.",
+            "type": "boolean"
+          },
+          "triggerLabel": {
+            "description": "Text label for the default button that toggles the popover.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Preferred placement side relative to the trigger.",
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "align": {
+            "description": "Alignment along the placement axis.",
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "Tooltip",
+      "category": "Overlays",
+      "foundation": "bits-ui",
+      "description": "Keyboard- and hover-accessible hint tooltip with role=\"tooltip\".",
+      "hasChildren": true,
+      "example": "Tooltip(\"Exports rows as CSV.\", \"Export hint\", \"top\", 200)",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "Text displayed inside the tooltip popup."
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "description": "Fallback label rendered inside the trigger."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": "Preferred side relative to the trigger."
+        },
+        {
+          "name": "delayDuration",
+          "type": "integer",
+          "required": false,
+          "description": "Delay in milliseconds before opening the tooltip."
+        },
+        {
+          "name": "children",
+          "type": "any[]",
+          "required": false,
+          "description": "Nested PlibUI components or text nodes"
+        }
+      ],
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Text displayed inside the tooltip popup."
+          },
+          "triggerLabel": {
+            "description": "Fallback label rendered inside the trigger.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Preferred side relative to the trigger.",
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "delayDuration": {
+            "description": "Delay in milliseconds before opening the tooltip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "children": {
+            "description": "Nested PlibUI components or text nodes",
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

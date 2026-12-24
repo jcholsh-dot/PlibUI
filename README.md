@@ -9,12 +9,12 @@ Project-neutral, AA-accessible Svelte 5 component library styled via `--ui-*` CS
 - **Manual theme switching:** `.dark` / `[data-theme="dark"]` / `[data-ui-theme="dark"]` only — no automatic dark-mode media queries.
 - **Accessible by construction:** WCAG AA token contrast pairs, `>= 44px` touch targets below `1024px`, `...rest` attribute forwarding (`data-testid`, `aria-*`, `id`), keyboard/focus tests, and zero axe violations.
 - **Built `dist/` committed:** Versioned GitHub tag installs (`github:jcholsh-dot/PlibUI#v0.x.y`) work instantly without running build scripts or installing devDependencies.
-- **Optional OpenUI adapter (coming in `v0.2.0`):** Subpath export for `@openuidev/svelte-lang` + auto-generated component catalog.
+- **Optional OpenUI adapter (`v0.2.0`):** Import `createPlibUILibrary` from `plibui/openui` with optional peer deps `@openuidev/lang-core` and `@openuidev/svelte-lang`; auto-generated `plibui/catalog.md` and `plibui/openui-spec.json` ship inside `dist/`.
 
 ## Install
 
 ```bash
-npm install github:jcholsh-dot/PlibUI#v0.1.0
+npm install github:jcholsh-dot/PlibUI#v0.2.0
 ```
 
 Import the compiled stylesheet once in your app root:
