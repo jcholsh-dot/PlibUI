@@ -1,0 +1,73 @@
+{
+  "name": "plibui",
+  "version": "0.0.1",
+  "description": "Project-neutral, WCAG AA-accessible Svelte 5 UI primitive library with a self-contained --ui-* CSS token contract.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jcholsh-dot/PlibUI.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "svelte": "./dist/src/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/types/schemas/index.d.ts",
+      "default": "./dist/src/schemas/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build:css": "node scripts/build-css.mjs",
+    "build:pkg": "svelte-package -i src/lib -o dist",
+    "build": "npm run build:pkg && npm run build:css",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "lint": "eslint .",
+    "test": "npm run build:css && vitest run",
+    "test:browser": "npm run build:css && vitest run --config vitest.browser.config.ts"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.8.1",
+    "bits-ui": "^2.24.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "svelte": "^5.50.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/svelte": "^5.4.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.0.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.0.0",
+    "jsdom": "^31.3.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

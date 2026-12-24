@@ -1,0 +1,55 @@
+/* Optional project-neutral theme presets layered on top of --ui-* tokens. */
+
+[data-ui-preset='soft-glass'] {
+  --ui-bg: #f7f8fa;
+  --ui-bg-subtle: #eceffa;
+  --ui-surface: rgba(255, 255, 255, 0.96);
+  --ui-surface-raised: rgba(255, 255, 255, 0.98);
+  --ui-surface-inset: rgba(248, 250, 252, 0.88);
+  --ui-surface-inset-border: rgba(203, 213, 225, 0.7);
+  --ui-surface-chrome: rgba(255, 255, 255, 0.65);
+  --ui-surface-chrome-solid: #ffffff;
+  --ui-surface-chrome-border: rgba(15, 23, 42, 0.08);
+  --ui-primary: #4553cc;
+  --ui-primary-hover: #3846b8;
+  --ui-on-primary: #ffffff;
+  --ui-primary-soft: #e3e7f7;
+  --ui-on-primary-soft: #1f2766;
+  --ui-border: #e2e8f0;
+  --ui-border-strong: #737b8e;
+  --ui-text: #1a1d23;
+  --ui-text-muted: #52545b;
+  --ui-text-heading: #0a0b0f;
+  --ui-text-label: #4f5f75;
+  --ui-radius-card: 16px;
+  --ui-radius-container: 24px;
+  --ui-radius-input: 10px;
+}
+
+.dark[data-ui-preset='soft-glass'],
+[data-theme='dark'][data-ui-preset='soft-glass'],
+[data-ui-theme='dark'][data-ui-preset='soft-glass'],
+.dark [data-ui-preset='soft-glass'],
+[data-theme='dark'] [data-ui-preset='soft-glass'],
+[data-ui-theme='dark'] [data-ui-preset='soft-glass'] {
+  --ui-bg: #1c1c1f;
+  --ui-bg-subtle: #1f212e;
+  --ui-surface: rgba(39, 40, 46, 0.92);
+  --ui-surface-raised: #2f3137;
+  --ui-surface-inset: rgba(255, 255, 255, 0.05);
+  --ui-surface-inset-border: rgba(255, 255, 255, 0.08);
+  --ui-surface-chrome: rgba(30, 31, 36, 0.6);
+  --ui-surface-chrome-solid: #222329;
+  --ui-surface-chrome-border: rgba(255, 255, 255, 0.08);
+  --ui-primary: #afbeff;
+  --ui-primary-hover: #c5d0ff;
+  --ui-on-primary: #101010;
+  --ui-primary-soft: #313757;
+  --ui-on-primary-soft: #eef1ff;
+  --ui-border: #34363f;
+  --ui-border-strong: #6d7385;
+  --ui-text: #eceef1;
+  --ui-text-muted: #c4c6cc;
+  --ui-text-heading: #fafbff;
+  --ui-text-label: #9ca3af;
+}

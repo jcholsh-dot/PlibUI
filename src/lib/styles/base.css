@@ -1,0 +1,48 @@
+/* PlibUI shared base utilities & accessibility helpers. */
+
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ui-chrome {
+  background: var(--ui-surface-chrome-solid);
+  border-color: var(--ui-surface-chrome-border);
+}
+
+@media (min-width: 1024px) {
+  .ui-chrome {
+    background: var(--ui-surface-chrome);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-chrome {
+    background: var(--ui-surface-chrome-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ui-chrome {
+    background: var(--ui-surface-chrome-solid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='ui-'] {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

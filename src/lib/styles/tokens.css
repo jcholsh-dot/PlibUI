@@ -1,0 +1,207 @@
+/* PlibUI project-neutral --ui-* token contract.
+ * Theme switching is strictly manual via .dark, [data-theme="dark"], or [data-ui-theme="dark"].
+ * Never add prefers-color-scheme media queries here.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & background */
+  --ui-bg: #f8f9fb;
+  --ui-bg-subtle: #f1f3f7;
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #ffffff;
+  --ui-surface-inset: #f2f4f8;
+  --ui-surface-inset-border: rgba(148, 163, 184, 0.35);
+  --ui-surface-chrome: rgba(255, 255, 255, 0.84);
+  --ui-surface-chrome-solid: #ffffff;
+  --ui-surface-chrome-border: rgba(15, 23, 42, 0.08);
+  --ui-overlay: rgba(15, 23, 42, 0.38);
+
+  /* Text */
+  --ui-text: #111827;
+  --ui-text-muted: #4b5563;
+  --ui-text-heading: #0a0b0f;
+  --ui-text-label: #475569;
+
+  /* Borders */
+  --ui-border: #dde2ea;
+  --ui-border-strong: #737b8c;
+
+  /* Brand / Accent */
+  --ui-primary: #4353c9;
+  --ui-primary-hover: #3644ad;
+  --ui-on-primary: #ffffff;
+  --ui-primary-soft: #e8ebfb;
+  --ui-on-primary-soft: #232d7a;
+
+  /* Secondary */
+  --ui-secondary: #1f2937;
+  --ui-secondary-hover: #111827;
+  --ui-on-secondary: #ffffff;
+  --ui-secondary-soft: #eceff3;
+  --ui-on-secondary-soft: #1f2937;
+
+  /* Semantic tones (AA >= 4.5:1 text & solid-fill pairings) */
+  --ui-success: #046c4e;
+  --ui-on-success: #ffffff;
+  --ui-success-soft: #e6f6f0;
+  --ui-on-success-soft: #03543d;
+
+  --ui-warning: #92400e;
+  --ui-on-warning: #ffffff;
+  --ui-warning-soft: #fef3dc;
+  --ui-on-warning-soft: #78350f;
+
+  --ui-danger: #b91c1c;
+  --ui-danger-hover: #991b1b;
+  --ui-on-danger: #ffffff;
+  --ui-danger-soft: #feeaea;
+  --ui-on-danger-soft: #8f1a1a;
+
+  --ui-info: #1d4ed8;
+  --ui-on-info: #ffffff;
+  --ui-info-soft: #e8f0fe;
+  --ui-on-info-soft: #1e3a8a;
+
+  /* Focus ring */
+  --ui-focus-ring: #4353c9;
+  --ui-focus-ring-offset: 2px;
+
+  /* Typography */
+  --ui-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --ui-font-display: var(--ui-font-sans);
+  --ui-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ui-text-xs: 0.6875rem;   /* 11px — accessible floor */
+  --ui-text-sm: 0.8125rem;   /* 13px */
+  --ui-text-base: 0.9375rem; /* 15px */
+  --ui-text-md: 1rem;        /* 16px */
+  --ui-text-lg: 1.125rem;    /* 18px */
+  --ui-text-xl: 1.5rem;      /* 24px */
+  --ui-text-2xl: 1.875rem;   /* 30px */
+  --ui-text-metric: 2.5rem;  /* 40px */
+
+  /* Spacing */
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.25rem;
+  --ui-space-6: 1.5rem;
+  --ui-space-8: 2rem;
+  --ui-space-10: 2.5rem;
+  --ui-space-12: 3rem;
+
+  /* Radii */
+  --ui-radius-xs: 6px;
+  --ui-radius-sm: 8px;
+  --ui-radius-input: 10px;
+  --ui-radius-md: 12px;
+  --ui-radius-card: 16px;
+  --ui-radius-container: 24px;
+  --ui-radius-pill: 9999px;
+
+  /* Shadows & highlights */
+  --ui-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ui-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ui-shadow-card: 0 8px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --ui-shadow-card-hover: 0 10px 34px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ui-shadow-pill: 0 2px 6px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --ui-shadow-overlay: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Sizing */
+  --ui-control-h-sm: 44px;
+  --ui-control-h-md: 44px;
+  --ui-control-h-lg: 48px;
+  --ui-touch-min: 44px;
+
+  /* Motion */
+  --ui-duration-fast: 150ms;
+  --ui-duration: 200ms;
+  --ui-duration-slow: 260ms;
+  --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layering */
+  --ui-z-sticky: 30;
+  --ui-z-dropdown: 40;
+  --ui-z-overlay: 60;
+  --ui-z-modal: 70;
+  --ui-z-popover: 80;
+  --ui-z-tooltip: 90;
+  --ui-z-toast: 100;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ui-control-h-sm: 32px;
+    --ui-control-h-md: 38px;
+    --ui-control-h-lg: 44px;
+  }
+}
+
+.dark,
+[data-theme='dark'],
+[data-ui-theme='dark'] {
+  color-scheme: dark;
+
+  --ui-bg: #1c1c1f;
+  --ui-bg-subtle: #1e2025;
+  --ui-surface: #23242a;
+  --ui-surface-raised: #2a2b32;
+  --ui-surface-inset: rgba(255, 255, 255, 0.05);
+  --ui-surface-inset-border: rgba(255, 255, 255, 0.09);
+  --ui-surface-chrome: rgba(30, 31, 36, 0.72);
+  --ui-surface-chrome-solid: #222329;
+  --ui-surface-chrome-border: rgba(255, 255, 255, 0.09);
+  --ui-overlay: rgba(0, 0, 0, 0.58);
+
+  --ui-text: #eceef1;
+  --ui-text-muted: #c2c6ce;
+  --ui-text-heading: #fafbff;
+  --ui-text-label: #a3aab8;
+
+  --ui-border: #34363f;
+  --ui-border-strong: #6d7385;
+
+  --ui-primary: #a8b8ff;
+  --ui-primary-hover: #beccff;
+  --ui-on-primary: #101218;
+  --ui-primary-soft: #2c3354;
+  --ui-on-primary-soft: #dbe3ff;
+
+  --ui-secondary: #e2e6ee;
+  --ui-secondary-hover: #f3f5f8;
+  --ui-on-secondary: #14161c;
+  --ui-secondary-soft: #2f323c;
+  --ui-on-secondary-soft: #eceef1;
+
+  --ui-success: #34d399;
+  --ui-on-success: #052e20;
+  --ui-success-soft: #103227;
+  --ui-on-success-soft: #86efca;
+
+  --ui-warning: #fbbf24;
+  --ui-on-warning: #2b1803;
+  --ui-warning-soft: #38270c;
+  --ui-on-warning-soft: #fde68a;
+
+  --ui-danger: #fca5a5;
+  --ui-danger-hover: #fecaca;
+  --ui-on-danger: #3a0808;
+  --ui-danger-soft: #3b1719;
+  --ui-on-danger-soft: #fecaca;
+
+  --ui-info: #93c5fd;
+  --ui-on-info: #0c1f4d;
+  --ui-info-soft: #18294a;
+  --ui-on-info-soft: #bfdbfe;
+
+  --ui-focus-ring: #a8b8ff;
+
+  --ui-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ui-shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --ui-shadow-card-hover: 0 10px 34px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.34);
+  --ui-shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ui-shadow-overlay: 0 22px 54px rgba(0, 0, 0, 0.52), 0 6px 16px rgba(0, 0, 0, 0.4);
+}

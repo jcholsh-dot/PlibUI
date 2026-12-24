@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:hygiene
+      - run: npm run check:contrast
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+      - name: Install Playwright Chromium for real-browser axe tests
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Verify compiled styles.css exists and is self-contained
+        run: |
+          test -s dist/styles.css
+          ! grep -q '@tailwind ' dist/styles.css
+          ! grep -qi 'prefers-color-scheme:[[:space:]]*dark' dist/styles.css

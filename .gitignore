@@ -1,0 +1,16 @@
+node_modules/
+.svelte-kit/
+build/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+workbench/dist/
+workbench/node_modules/
+tmp/
+.playwright/
+test-results/
+playwright-report/
