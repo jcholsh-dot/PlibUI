@@ -1,0 +1,28 @@
+{
+  "name": "plibui-workbench",
+  "version": "0.3.0",
+  "description": "100%-local MCP server and single-file MCP App workbench for previewing PlibUI Svelte 5 components via OpenUI Lang.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "plibui-workbench": "./server/index.mjs"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte": "^5.63.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -56,6 +56,7 @@ describe('PlibUI OpenUI optional adapter (D1, D7)', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Preview ready')).toBeInTheDocument();
+      expect(screen.getByText('Rendered locally from OpenUI Lang.')).toBeInTheDocument();
       expect(screen.getByText('42')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Save changes' })).toBeInTheDocument();
       expect(screen.getByText('Records')).toBeInTheDocument();

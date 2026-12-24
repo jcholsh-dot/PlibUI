@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "workbench": {
+      "command": "node",
+      "args": ["/ABS/PATH/TO/PlibUI/workbench/server/index.mjs"],
+      "env": {
+        "PLIBUI_WORKBENCH_NO_OPEN": "1"
+      }
+    }
+  }
+}

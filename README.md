@@ -10,11 +10,12 @@ Project-neutral, AA-accessible Svelte 5 component library styled via `--ui-*` CS
 - **Accessible by construction:** WCAG AA token contrast pairs, `>= 44px` touch targets below `1024px`, `...rest` attribute forwarding (`data-testid`, `aria-*`, `id`), keyboard/focus tests, and zero axe violations.
 - **Built `dist/` committed:** Versioned GitHub tag installs (`github:jcholsh-dot/PlibUI#v0.x.y`) work instantly without running build scripts or installing devDependencies.
 - **Optional OpenUI adapter (`v0.2.0`):** Import `createPlibUILibrary` from `plibui/openui` with optional peer deps `@openuidev/lang-core` and `@openuidev/svelte-lang`; auto-generated `plibui/catalog.md` and `plibui/openui-spec.json` ship inside `dist/`.
+- **Local MCP Workbench (`v0.3.0`):** Standalone `workbench/` package exposing `preview_ui` and `list_components` over native SEP-1865 MCP App (`ui://plibui/workbench.html`) and a `127.0.0.1`-only HTTP+SSE live browser tab with optional Playwright PNG snapshots (zero external LLM API keys).
 
 ## Install
 
 ```bash
-npm install github:jcholsh-dot/PlibUI#v0.2.0
+npm install github:jcholsh-dot/PlibUI#v0.3.0
 ```
 
 Import the compiled stylesheet once in your app root:

@@ -1,4 +1,4 @@
-# PlibUI Component Catalog (v0.2.0)
+# PlibUI Component Catalog (v0.3.0)
 
 Auto-generated from Zod schemas via `scripts/generate-catalog.mjs`. Do not edit by hand.
 

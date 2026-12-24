@@ -1,0 +1,6 @@
+{
+  "name": "plibui-workbench",
+  "displayName": "PlibUI Workbench",
+  "version": "0.3.0",
+  "description": "Local-only MCP App workbench for previewing PlibUI Svelte 5 components via OpenUI Lang with zero external API keys."
+}

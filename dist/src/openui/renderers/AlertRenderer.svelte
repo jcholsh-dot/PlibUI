@@ -6,13 +6,20 @@
   let { props, renderNode }: ComponentRenderProps<typeof OpenUIAlertPropsSchema> = $props();
 </script>
 
-<Alert
-  tone={props.tone}
-  title={props.title}
-  description={props.description}
-  dismissible={props.dismissible}
->
-  {#if props.children}
+{#if props.children?.length}
+  <Alert
+    tone={props.tone}
+    title={props.title}
+    description={props.description}
+    dismissible={props.dismissible}
+  >
     {@render renderNode(props.children)}
-  {/if}
-</Alert>
+  </Alert>
+{:else}
+  <Alert
+    tone={props.tone}
+    title={props.title}
+    description={props.description}
+    dismissible={props.dismissible}
+  />
+{/if}

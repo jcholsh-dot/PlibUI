@@ -33,3 +33,9 @@ jobs:
           test -s dist/styles.css
           ! grep -q '@tailwind ' dist/styles.css
           ! grep -qi 'prefers-color-scheme:[[:space:]]*dark' dist/styles.css
+      - name: Build and test local MCP Workbench
+        working-directory: workbench
+        run: |
+          npm ci
+          npm run build
+          npm test
