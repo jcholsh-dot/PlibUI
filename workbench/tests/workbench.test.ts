@@ -8,8 +8,10 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import {
   createWorkbenchStore,
   loadCatalogSpec,
-  filterCatalog
+  filterCatalog,
+  DEFAULT_SHOWCASE
 } from '../server/state.mjs';
+import { createParser } from '@openuidev/lang-core';
 import {
   startHttpBridge,
   isAllowedLoopbackHost
@@ -46,6 +48,31 @@ describe('PlibUI Workbench store & catalog', () => {
     const spec = loadCatalogSpec();
     expect(spec.componentCount).toBe(24);
     expect(spec.components).toHaveLength(24);
+  });
+
+  it('parses every built-in DEFAULT_SHOWCASE variant with zero errors and catches schema typos', () => {
+    const spec = loadCatalogSpec();
+    const defs = Object.fromEntries(
+      spec.components.map((c: { name: string; jsonSchema: unknown }) => [c.name, c.jsonSchema])
+    );
+    const parser = createParser({ $defs: defs });
+
+    // Negative guard: swapped (name, type) arguments on Input MUST fail validation
+    const badParsed = parser.parse('root = Input("Workspace title", "title", "text")');
+    const badErrors = (badParsed.meta.errors ?? []).filter(
+      (e: { severity?: string }) => e.severity !== 'warning'
+    );
+    expect(badErrors.length).toBeGreaterThan(0);
+
+    for (const variant of DEFAULT_SHOWCASE.variants) {
+      const parsed = parser.parse(variant.openui);
+      expect(parsed.root, `${variant.id} failed to parse`).toBeTruthy();
+      expect(parsed.meta.unresolved, `${variant.id} had unresolved refs`).toEqual([]);
+      const fatalErrors = (parsed.meta.errors ?? []).filter(
+        (e: { severity?: string }) => e.severity !== 'warning'
+      );
+      expect(fatalErrors, `${variant.id} schema/parse errors`).toEqual([]);
+    }
   });
 
   it('filters components by category and query', () => {

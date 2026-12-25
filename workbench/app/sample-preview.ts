@@ -64,7 +64,7 @@ export const DEFAULT_VARIANTS: PreviewVariant[] = [
       '  Stepper([{ id: "setup", label: "Configure" }, { id: "review", label: "Review" }, { id: "publish", label: "Publish" }], 1, "horizontal"),',
       '  Card("Draft details", "Adjust fields using PlibUI pure Svelte 5 & Bits UI primitives.", "default", "md", false, [',
       '    Grid(2, 2, 1, 4, [',
-      '      Input("Workspace title", "title", "text", "Quarterly Report", "Enter a title..."),',
+      '      Input("Workspace title", "text", "title", "Quarterly Report", "Enter a title..."),',
       '      Select("Visibility", "Choose visibility", "team", [{ value: "private", label: "Private" }, { value: "team", label: "Team" }, { value: "public", label: "Public" }])',
       '    ])',
       '  ]),',
